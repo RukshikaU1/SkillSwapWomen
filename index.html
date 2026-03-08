@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Women’s Skill Swap Platform</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="logo">
+          <span class="logo-mark">✨</span>
+          <span class="logo-text">SkillSwap Women</span>
+        </div>
+        <nav class="nav">
+          <button class="nav-link" data-scroll-to="#hero">Home</button>
+          <button class="nav-link" data-scroll-to="#dashboard-section">
+            Discover Skills
+          </button>
+          <button class="nav-link" data-scroll-to="#offer-section">
+            Offer a Skill
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero / Landing -->
+      <section id="hero" class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1>Share Your Skills. Learn from Others.</h1>
+            <p class="hero-tagline">
+              A platform where women teach, learn, and connect through skills,
+              stories, and support.
+            </p>
+            <div class="hero-ctas">
+              <button
+                class="btn btn-primary"
+                data-scroll-to="#offer-section"
+              >
+                Offer a Skill
+              </button>
+              <button
+                class="btn btn-secondary"
+                data-scroll-to="#dashboard-section"
+              >
+                Discover Skills
+              </button>
+            </div>
+            <div class="hero-badges">
+              <span class="badge">💻 Tech</span>
+              <span class="badge">🎨 Art</span>
+              <span class="badge">🍳 Cooking</span>
+              <span class="badge">🎵 Music</span>
+              <span class="badge">🌍 Languages</span>
+            </div>
+          </div>
+          <div class="hero-illustration">
+            <div class="hero-card hero-card-main">
+              <span class="hero-emoji">🤝</span>
+              <h2>Skill Swap Circle</h2>
+              <p>Find women ready to teach and learn with you.</p>
+            </div>
+            <div class="hero-card hero-card-floating hero-card-1">
+              <span>💬</span>
+              <p>“I taught design and learned Python!”</p>
+            </div>
+            <div class="hero-card hero-card-floating hero-card-2">
+              <span>⭐</span>
+              <p>Safe, supportive & community-driven.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard + Filters -->
+      <section id="dashboard-section" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <h2>Discover Skills</h2>
+            <p>Browse skills offered by women across tech, art, cooking, and more.</p>
+          </div>
+
+          <div class="filters">
+            <div class="filter-group">
+              <label for="search-input">Search</label>
+              <input
+                id="search-input"
+                type="text"
+                placeholder="Search by skill or keywords..."
+              />
+            </div>
+            <div class="filter-group">
+              <label for="category-filter">Category</label>
+              <select id="category-filter">
+                <option value="all">All categories</option>
+                <option value="Tech">💻 Tech</option>
+                <option value="Art">🎨 Art</option>
+                <option value="Cooking">🍳 Cooking</option>
+                <option value="Music">🎵 Music</option>
+                <option value="Languages">🌍 Languages</option>
+                <option value="Other">✨ Other</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="sort-select">Sort by</label>
+              <select id="sort-select">
+                <option value="recent">Recently added</option>
+                <option value="name">Skill name (A–Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="skills-grid" class="skills-grid">
+            <!-- Skill cards rendered here -->
+          </div>
+
+          <p id="empty-state" class="empty-state hidden">
+            No skills match your search yet. Try a different filter or
+            <button
+              class="link-button"
+              data-scroll-to="#offer-section"
+            >
+              offer a new skill
+            </button>
+            ✨
+          </p>
+        </div>
+      </section>
+
+      <!-- Offer a Skill -->
+      <section id="offer-section" class="section">
+        <div class="container offer-layout">
+          <div class="offer-copy">
+            <h2>Offer a Skill</h2>
+            <p>
+              Share what you’re great at—coding, baking, painting, singing, or
+              anything in between. Your skills can inspire and empower another
+              woman.
+            </p>
+            <ul class="offer-list">
+              <li>✨ Reach women who want to learn from you</li>
+              <li>🤝 Swap skills or offer mentorship</li>
+              <li>💌 Connect safely with simple contact info</li>
+            </ul>
+          </div>
+
+          <form id="offer-form" class="card form-card" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="user-name">Your Name</label>
+                <input
+                  id="user-name"
+                  type="text"
+                  name="userName"
+                  maxlength="60"
+                  required
+                  placeholder="e.g. Aisha, @designwithaisha"
+                />
+                <small class="hint">Required. This will appear on your card.</small>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="skill-name">Skill Name</label>
+                <input
+                  id="skill-name"
+                  type="text"
+                  name="skillName"
+                  maxlength="60"
+                  required
+                  placeholder="e.g. Intro to JavaScript, Watercolor Basics"
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="skill-category">Skill Category</label>
+                <select
+                  id="skill-category"
+                  name="category"
+                  required
+                >
+                  <option value="">Select a category</option>
+                  <option value="Tech">💻 Tech</option>
+                  <option value="Art">🎨 Art</option>
+                  <option value="Cooking">🍳 Cooking</option>
+                  <option value="Music">🎵 Music</option>
+                  <option value="Languages">🌍 Languages</option>
+                  <option value="Other">✨ Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="skill-description">
+                  Short Description
+                  <span class="char-count" id="description-count">0 / 160</span>
+                </label>
+                <textarea
+                  id="skill-description"
+                  name="description"
+                  maxlength="160"
+                  required
+                  placeholder="In 1–2 lines, describe what you’ll teach."
+                ></textarea>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contact-info">Contact Info</label>
+                <input
+                  id="contact-info"
+                  type="text"
+                  name="contact"
+                  maxlength="100"
+                  required
+                  placeholder="Email or social handle (e.g. @yourhandle)"
+                />
+                <small class="hint">
+                  Shared only with people who see your card.
+                </small>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">
+                Add Skill to Dashboard
+              </button>
+              <p id="offer-feedback" class="feedback" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          Built with ✨ for women who love to learn and share.
+        </p>
+        <p class="footer-note">
+          MVP demo – data is stored locally in your browser.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Request to Learn Modal -->
+    <div id="request-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="request-modal-title">
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">
+          ×
+        </button>
+        <div class="modal-header">
+          <h3 id="request-modal-title">Request to Learn</h3>
+          <p id="request-modal-skill" class="modal-skill"></p>
+        </div>
+        <form id="request-form" class="modal-body" novalidate>
+          <div class="form-group">
+            <label for="requester-name">Your Name</label>
+            <input
+              id="requester-name"
+              type="text"
+              name="requesterName"
+              maxlength="60"
+              required
+              placeholder="e.g. Priya"
+            />
+          </div>
+          <div class="form-group">
+            <label for="request-message">Message</label>
+            <textarea
+              id="request-message"
+              name="message"
+              maxlength="240"
+              required
+              placeholder="Share a short note about what you’d like to learn."
+            ></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              Send Request
+            </button>
+            <p id="request-feedback" class="feedback" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
