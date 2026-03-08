@@ -1,4 +1,4 @@
-# Women’s Skill Swap Platform (MVP)
+# Women’s Skill Swap Platform 
 
 A clean, cute web platform for women to **offer skills**, **discover skills**, and **request to learn** from each other. This MVP is a fully client-side app using HTML, CSS, and vanilla JavaScript with `localStorage` for data.
 
